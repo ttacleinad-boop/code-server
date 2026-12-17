@@ -1,5 +1,6 @@
 import { logger } from "@coder/logger"
 import express from "express"
+import helmet from "helmet"
 import * as http from "http"
 import * as path from "path"
 import { HttpCode, HttpError } from "../common/http"
@@ -38,6 +39,8 @@ export async function makeEditorSessionManagerServer(
   editorSessionManager: EditorSessionManager,
 ): Promise<http.Server> {
   const router = express()
+
+  router.use(helmet())
 
   router.use(express.json({ inflate: false }))
 
