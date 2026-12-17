@@ -2,6 +2,7 @@ import { logger } from "@coder/logger"
 import compression from "compression"
 import express, { Express } from "express"
 import { promises as fs } from "fs"
+import helmet from "helmet"
 import http from "http"
 import * as httpolyglot from "httpolyglot"
 import { Disposable } from "../common/emitter"
@@ -75,6 +76,7 @@ export const listen = async (server: http.Server, opts: ListenOptions) => {
  */
 export const createApp = async (args: DefaultedArgs): Promise<App> => {
   const router = express()
+  router.use(helmet())
   router.use(compression())
 
   const server = args.cert
@@ -92,6 +94,7 @@ export const createApp = async (args: DefaultedArgs): Promise<App> => {
   await listen(server, args)
 
   const wsRouter = express()
+  wsRouter.use(helmet())
   handleUpgrade(wsRouter, server)
 
   const editorSessionManager = new EditorSessionManager()
